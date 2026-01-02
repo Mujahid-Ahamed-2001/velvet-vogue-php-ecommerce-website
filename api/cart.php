@@ -103,7 +103,7 @@ if ($action === "view") {
     $items = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
     $total = 0.0;
-    foreach ($items as $it) $total += ((float)$it["unit_price"] * (int)$it["qty"];
+    foreach ($items as $it) $total += ((float)$it["unit_price"] * (int)$it["qty"]);
 
     echo json_encode(["ok"=>true, "items"=>$items, "total"=>round($total,2)]);
     exit;

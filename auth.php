@@ -33,15 +33,9 @@ if ($user) {
 </head>
 
 <body>
-<header class="topbar">
-  <div class="brand">Velvet Vogue</div>
-  <nav>
-    <a href="index.php">Home</a>
-    <a href="shop.php">Shop</a>
-    <a href="cart.php">Cart</a>
-    <a href="auth.php" class="active">Login</a>
-  </nav>
-</header>
+<?php 
+include "./includes/header.php";
+?>
 
 <main class="auth-wrap">
   <section class="hero" style="margin-bottom:16px">
@@ -117,11 +111,9 @@ if ($user) {
 
   </section>
 
-  <footer style="margin-top:18px" class="muted">
-    © <?php echo date("Y"); ?> Velvet Vogue
-  </footer>
+  
 </main>
-
+<?php include __DIR__ . "/includes/footer.php"; ?>
 <script>
 function showMsg(targetId, ok, text){
   const cls = ok ? 'msg ok' : 'msg err';

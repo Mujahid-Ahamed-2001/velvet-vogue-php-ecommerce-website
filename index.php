@@ -63,26 +63,9 @@ $user = $_SESSION["user"] ?? null;
 </head>
 
 <body>
-<header class="topbar">
-  <div class="brand">Velvet Vogue</div>
-
-  <nav>
-    <a href="index.php" class="active">Home</a>
-    <a href="shop.php">Shop</a>
-    <a href="cart.php">Cart</a>
-    <a href="contact.php">Support</a>
-  </nav>
-
-  <div class="right">
-    <?php if ($user): ?>
-      <span class="pill">Hi, <?php echo htmlspecialchars($user["name"]); ?></span>
-      <a href="profile.php">Profile</a>
-      <a href="#" id="btnLogout">Logout</a>
-    <?php else: ?>
-      <a href="auth.php">Login</a>
-    <?php endif; ?>
-  </div>
-</header>
+<?php 
+include "./includes/header.php";
+?>
 
 <main class="container">
 
@@ -170,14 +153,9 @@ $user = $_SESSION["user"] ?? null;
     <div id="featuredGrid" class="grid4"></div>
   </section>
 
-  <footer>
-    <div class="muted">
-      © <?php echo date("Y"); ?> Velvet Vogue. All rights reserved.
-      <br>Designed for a coursework e-commerce showcase using HTML, CSS, JavaScript (AJAX) and PHP (MySQLi).
-    </div>
-  </footer>
+ 
 </main>
-
+ <?php include __DIR__ . "/includes/footer.php"; ?>
 <script>
 function productCard(p){
   const img = p.main_image ? p.main_image : 'assets/images/placeholder.jpg';

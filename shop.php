@@ -8,16 +8,27 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">Velvet Vogue</div>
-  <nav>
-    <a href="index.php">Home</a>
-    <a href="shop.php" class="active">Shop</a>
-    <a href="cart.php">Cart</a>
-    <a href="auth.php">Login</a>
-  </nav>
-</header>
-
+<?php 
+include "./includes/header.php";
+?>
+<style>
+  #f_min,
+  #f_max
+  {
+    width: 65% !important;
+  }
+  .display-flex
+  {
+    display: flex;
+  }
+  .justify-content-center 
+  {
+    justify-content: center;
+  }
+  .w-50{
+    width: 50% !important;
+  }
+</style>
 <main class="container grid2">
   <aside class="card">
     <h3>Filters</h3>
@@ -37,9 +48,9 @@
     <label>Size <input id="f_size" placeholder="S/M/L"></label>
     <label>Color <input id="f_color" placeholder="Black"></label>
 
-    <div class="grid2">
-      <label>Min <input id="f_min" type="number" step="0.01"></label>
-      <label>Max <input id="f_max" type="number" step="0.01"></label>
+    <div class="display-flex justify-content-center">
+      <label class="w-50">Min <input id="f_min" type="number" step="0.01"></label>
+      <label class="w-50">Max <input id="f_max" type="number" step="0.01"></label>
     </div>
 
     <button id="btnApply" class="btn">Apply</button>
@@ -87,5 +98,6 @@ function loadProducts(){
 $('#btnApply').on('click', loadProducts);
 $(loadProducts);
 </script>
+<?php include __DIR__ . "/includes/footer.php"; ?>
 </body>
 </html>
